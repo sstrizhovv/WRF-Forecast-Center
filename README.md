@@ -45,8 +45,9 @@
 
 ## Screenshots
 
-![Main Interface](screenshots/main_window.png)
-![SHARPPy Sounding](screenshots/sharppy_sounding.png)
+![Main Interface — Map View](screenshots/main_window.png)
+![Main Interface — Diagnostics](screenshots/main_window2.png)
+![SHARPPy Reimagined Sounding](screenshots/sharppy_sounding.png)
 
 ---
 
