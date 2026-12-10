@@ -62,12 +62,12 @@ Download the latest release binaries from the **[Releases](../../releases)** pag
 3. Launch **WRF Forecast Center** from the Desktop or Start Menu.
 
 ### Linux (x86_64)
-1. Download `WRF_Forecast_Center_v1.0.0_Linux_x86_64.tar.gz` and `WRF_Forecast_Center_v1.0.0_Linux_x86_64.tar.gz.sha256`.
+1. Download `WRF_Forecast_Center_v1.0.0_linux_x86_64.tar.gz` and `WRF_Forecast_Center_v1.0.0_linux_x86_64.tar.gz.sha256`.
 2. Verify integrity and extract:
    ```bash
-   sha256sum -c WRF_Forecast_Center_v1.0.0_Linux_x86_64.tar.gz.sha256
-   tar -xzf WRF_Forecast_Center_v1.0.0_Linux_x86_64.tar.gz
-   cd WRF_Forecast_Center_v1.0.0_Linux_x86_64
+   sha256sum -c WRF_Forecast_Center_v1.0.0_linux_x86_64.tar.gz.sha256
+   tar -xzf WRF_Forecast_Center_v1.0.0_linux_x86_64.tar.gz
+   cd WRF_Forecast_Center*
    ./WRF_Forecast_Center
    ```
 
@@ -115,12 +115,12 @@ Download the latest release binaries from the **[Releases](../../releases)** pag
 3. Запустите **WRF Forecast Center** с рабочего стола или из меню «Пуск».
 
 ### Linux (x86_64)
-1. Скачайте архив `WRF_Forecast_Center_v1.0.0_Linux_x86_64.tar.gz` и файл `.sha256`.
+1. Скачайте архив `WRF_Forecast_Center_v1.0.0_linux_x86_64.tar.gz` и файл `.sha256`.
 2. Проверьте контрольную сумму и распакуйте дистрибутив:
    ```bash
-   sha256sum -c WRF_Forecast_Center_v1.0.0_Linux_x86_64.tar.gz.sha256
-   tar -xzf WRF_Forecast_Center_v1.0.0_Linux_x86_64.tar.gz
-   cd WRF_Forecast_Center_v1.0.0_Linux_x86_64
+   sha256sum -c WRF_Forecast_Center_v1.0.0_linux_x86_64.tar.gz.sha256
+   tar -xzf WRF_Forecast_Center_v1.0.0_linux_x86_64.tar.gz
+   cd WRF_Forecast_Center*
    ./WRF_Forecast_Center
    ```
 
