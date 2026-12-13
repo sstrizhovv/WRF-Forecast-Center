@@ -1,10 +1,10 @@
 # WRF Forecast Center
 
-![Version](https://img.shields.io/badge/version-1.0.0-blue)
+![Version](https://img.shields.io/badge/version-1.1.0-blue)
 ![Platform](https://img.shields.io/badge/platform-Windows%2010%2F11%20%7C%20Linux%20x86__64-lightgrey)
 ![License](https://img.shields.io/badge/license-Proprietary%20Freeware-orange)
 
-**WRF Forecast Center** is a standalone desktop meteorological and severe weather visualization suite designed for analyzing **WRF-ARW** and **WRF-ArWen** numerical weather prediction outputs (`wrfout_d01_*` NetCDF files). Built for forecasters, storm researchers, and atmospheric enthusiasts, it bundles all required scientific libraries, offline high-resolution basemaps, and video encoding tools out of the box—no Conda, Python, or external dependencies required.
+**WRF Forecast Center** is a standalone desktop meteorological and severe weather visualization suite designed for analyzing **WRF-ARW** and **WRF-ArWen** numerical weather prediction outputs (`wrfout_d01_*` / `wrfout_d02_*` NetCDF files). Built for forecasters, storm researchers, and atmospheric enthusiasts, it bundles all required scientific libraries, offline high-resolution basemaps, a global adaptive city database, and video encoding tools out of the box—no Conda, Python, or external dependencies required.
 
 *[Русская версия описания ниже / Russian version below](#wrf-forecast-center-ru)*
 
@@ -12,8 +12,10 @@
 
 ## Key Features
 
-* **15 Specialized Convective & Synoptic Layers:** High-resolution meteorological diagnostics with custom colormaps, domain borders, hydrography, and city labels.
-* **Interactive Click-to-Sounding (`SHARPPy Reimagined`):** Click any grid point on supported convective maps to launch a synchronized vertical atmospheric profile (Skew-T Log-P, hodograph, and thermodynamic/kinematic indices).
+* **14 Specialized Convective & Synoptic Layers:** High-resolution meteorological diagnostics with custom colormaps, domain borders, hydrography, and overlap-free city labels.
+* **Single- & Multi-Frame `wrfout` Support (`frames_per_outfile >= 1`):** Seamlessly indexes both individual hourly `wrfout` files and single multi-timestep NetCDF outputs (`1 wrfout (N frames)`), including full Cyrillic/Unicode file path support on Windows.
+* **Interactive Click-to-Sounding (`SHARPPy Reimagined`):** Click any grid point on supported convective maps at any active forecast step (`timeidx`) to launch a synchronized vertical atmospheric profile (Skew-T Log-P, hodograph, and thermodynamic/kinematic indices).
+* **Global City Database & Adaptive Placement (8,627 Cities):** Built-in 4-tier global settlement dataset with 8-direction collision-free label placement (`city_plotter`) so dense regions stay clean while sparse domains (Taiga, Arctic, Tornado Alley) retain key reference towns. Supports custom `cities_based.csv` overrides.
 * **Model & Source Configuration:** Dedicated startup dialog supporting **WRF-ARW** and **WRF-ArWen** runs with customizable header metadata.
 * **One-Click MP4 Animation Export:** Built-in `FFmpeg` pipeline renders smooth time-series forecast loops directly from generated map sequences.
 * **Bilingual Interface (`EN / RU`):** Instant live switching between English and Russian across the entire UI.
@@ -21,7 +23,7 @@
 
 ---
 
-## Visualization Layers (15)
+## Visualization Layers (14)
 
 | Layer | Description |
 | :--- | :--- |
@@ -39,7 +41,6 @@
 | **850 hPa Theta-E (`theta_e_850`)** | Equivalent potential temperature & moisture advection |
 | **Langevin Tornado (`langevin_tornado`)** | Custom tornado environment composite |
 | **Tornado Matrix (`tornado_matrix`)** | Multi-parameter tornadic potential diagnostic |
-| **Severe Outlook (`outlook`)** | Automated convective risk categories |
 
 ---
 
@@ -62,21 +63,21 @@ Download the latest release binaries from the **[Releases](../../releases)** pag
 3. Launch **WRF Forecast Center** from the Desktop or Start Menu.
 
 ### Linux (x86_64)
-1. Download `WRF_Forecast_Center_v1.0.0_linux_x86_64.tar.gz` and `WRF_Forecast_Center_v1.0.0_linux_x86_64.tar.gz.sha256`.
+1. Download `WRF_Forecast_Center_v1.1.0_linux_x86_64.tar.gz` and `WRF_Forecast_Center_v1.1.0_linux_x86_64.tar.gz.sha256`.
 2. Verify integrity and extract:
    ```bash
-   sha256sum -c WRF_Forecast_Center_v1.0.0_linux_x86_64.tar.gz.sha256
-   tar -xzf WRF_Forecast_Center_v1.0.0_linux_x86_64.tar.gz
+   sha256sum -c WRF_Forecast_Center_v1.1.0_linux_x86_64.tar.gz.sha256
+   tar -xzf WRF_Forecast_Center_v1.1.0_linux_x86_64.tar.gz
    cd WRF_Forecast_Center*
    ./WRF_Forecast_Center
    ```
 
 ---
 
-## Input Data Requirements
+## Input Data & Customization
 
-* Standard WRF NetCDF output files matching `wrfout_d01_*` (or higher-resolution nested domains `wrfout_d02_*`).
-* Place your `wrfout_*` files into the working directory or select the target folder directly inside the application.
+* **WRF Outputs:** Standard WRF NetCDF files matching `wrfout_d01_*` (or higher-resolution nested domains `wrfout_d02_*`), supporting both single-frame (`frames_per_outfile = 1`) and multi-frame (`frames_per_outfile > 1`) outputs.
+* **Custom City List (Optional):** You can override the built-in 8,627-city database by placing your own `cities_based.csv` (`name,lat,lon,tier,pop`) next to the executable or inside your `wrfout` working directory.
 
 ---
 
@@ -93,12 +94,14 @@ Download the latest release binaries from the **[Releases](../../releases)** pag
 <a id="wrf-forecast-center-ru"></a>
 # WRF Forecast Center (RU)
 
-**WRF Forecast Center** — автономное настольное приложение для метеорологического анализа и визуализации выходных данных численных моделей **WRF-ARW** и **WRF-ArWen** (файлы NetCDF `wrfout_d01_*`). Программа поставляется в виде готовых скомпилированных дистрибутивов со всеми научными библиотеками, офлайн-картографией и встроенным кодеком `FFmpeg` — установка Conda, Python или сторонних пакетов не требуется.
+**WRF Forecast Center** — автономное настольное приложение для метеорологического анализа и визуализации выходных данных численных моделей **WRF-ARW** и **WRF-ArWen** (файлы NetCDF `wrfout_d01_*` / `wrfout_d02_*`). Программа поставляется в виде готовых скомпилированных дистрибутивов со всеми научными библиотеками, офлайн-картографией, глобальной базой городов и встроенным кодеком `FFmpeg` — установка Conda, Python или сторонних пакетов не требуется.
 
 ## Основные возможности
 
-* **15 специализированных слоёв визуализации:** расчёт конвективных и синоптических полей с настроенными цветовыми шкалами, границами доменов, гидрографией и подписями городов.
-* **Вертикальное зондирование по клику (`SHARPPy Reimagined`):** клик по любой точке на конвективных картах открывает синхронизированное окно аэрологической диаграммы (Skew-T Log-P, годограф и конвективные индексы).
+* **14 специализированных слоёв визуализации:** расчёт конвективных и синоптических полей с настроенными цветовыми шкалами, границами доменов, гидрографией и адаптивными подписями городов.
+* **Поддержка однокадровых и многокадровых `wrfout` (`frames_per_outfile >= 1`):** программа одинаково корректно работает как с нарезкой «1 файл — 1 срок», так и с цельными многокадровыми файлами (`1 wrfout (N сроков)`), а также поддерживает пути с кириллицей на Windows.
+* **Вертикальное зондирование по клику (`SHARPPy Reimagined`):** клик по любой точке на конвективных картах открывает синхронизированное окно аэрологической диаграммы (Skew-T Log-P, годограф и конвективные индексы) строго для выбранного временного срока.
+* **Глобальная база городов (8 627 населённых пунктов) и адаптивная отрисовка:** 4 уровня приоритета (столицы, крупные города, опорные точки ЕТР, Сибири, Арктики и Аллеи Торнадо США, плюс заполнение малонаселённых регионов) с проверкой перекрытий по 8 направлениям — подписи не наезжают друг на друга и на рамку карты. При необходимости можно подложить свой `cities_based.csv` в папку с программой или с `wrfout`.
 * **Выбор модели и источника данных:** стартовый диалог настройки параметров прогона (**WRF-ARW** / **WRF-ArWen**) и заголовков карт.
 * **Экспорт анимаций в MP4:** встроенный конвейер на базе `FFmpeg` собирает плавные видеоролики из серии прогнозных карт в один клик.
 * **Двуязычный интерфейс (`RU / EN`):** мгновенное переключение языка интерфейса без перезапуска программы.
@@ -115,11 +118,11 @@ Download the latest release binaries from the **[Releases](../../releases)** pag
 3. Запустите **WRF Forecast Center** с рабочего стола или из меню «Пуск».
 
 ### Linux (x86_64)
-1. Скачайте архив `WRF_Forecast_Center_v1.0.0_linux_x86_64.tar.gz` и файл `.sha256`.
+1. Скачайте архив `WRF_Forecast_Center_v1.1.0_linux_x86_64.tar.gz` и файл `.sha256`.
 2. Проверьте контрольную сумму и распакуйте дистрибутив:
    ```bash
-   sha256sum -c WRF_Forecast_Center_v1.0.0_linux_x86_64.tar.gz.sha256
-   tar -xzf WRF_Forecast_Center_v1.0.0_linux_x86_64.tar.gz
+   sha256sum -c WRF_Forecast_Center_v1.1.0_linux_x86_64.tar.gz.sha256
+   tar -xzf WRF_Forecast_Center_v1.1.0_linux_x86_64.tar.gz
    cd WRF_Forecast_Center*
    ./WRF_Forecast_Center
    ```
